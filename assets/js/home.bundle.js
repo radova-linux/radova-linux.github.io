@@ -5,8 +5,10 @@ onReady(()=>{
   const primaryNav=document.getElementById("primary-nav");
   if(toggleBtn&&primaryNav){
     const setMenuState=(open)=>{
+      const lbl=open?tr("Close navigation menu","Tutup menu navigasi","إغلاق قائمة التنقل"):tr("Open navigation menu","Buka menu navigasi","فتح قائمة التنقل");
       toggleBtn.setAttribute("aria-expanded",String(open));
-      toggleBtn.setAttribute("aria-label",open?tr("Close navigation menu","Tutup menu navigasi","إغلاق قائمة التنقل"):tr("Open navigation menu","Buka menu navigasi","فتح قائمة التنقل"));
+      toggleBtn.setAttribute("aria-label",lbl);
+      const sr=toggleBtn.querySelector(".visually-hidden");if(sr)sr.textContent=lbl; // ponytail: keep lynx/SR label in sync
       primaryNav.classList.toggle("is-open",open);
       document.body.style.overflow=open?"hidden":"";
     };
@@ -69,7 +71,7 @@ onReady(()=>{
     btn.setAttribute("aria-pressed",String(isDark));
     btn.setAttribute("aria-label",lbl);
     btn.setAttribute("title",lbl);
-    btn.innerHTML=isDark?SUN_SVG:MOON_SVG;
+    btn.innerHTML=(isDark?SUN_SVG:MOON_SVG)+`<span class="visually-hidden">${lbl}</span>`; // ponytail: preserve text label for lynx/SR
   };
   onReady(()=>{const s=getSavedTheme();if(s!==document.documentElement.getAttribute("data-theme"))applyTheme(s)});
   document.addEventListener("click",(e)=>{if(!e.target.closest("#theme-toggle"))return;applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")});

@@ -22,7 +22,7 @@
     loaded = true;
     // ponytail: fonts.css already loaded non-blocking in <head>
     add("script", {
-      src: new URL("home.bundle.js?v=6", base).href,
+      src: new URL("home.bundle.js?v=7", base).href,
       onload: function () {
         ready = true;
         document.removeEventListener("click", onClick, true);
